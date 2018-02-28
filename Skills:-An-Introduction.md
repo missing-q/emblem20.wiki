@@ -8,56 +8,30 @@ Skills generally look something like this:
 {
 	"triggertime": "after",
 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
-
 	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
-
 	"whotriggered": "either",
-
 	"radius_effect": "none",
-
 	"physmagcond": false,
-
         "killcond": true,
-
         "rng": "any",
-
         "rngmod": "none",
-
    	"u_healfactor": 0,
-
 	"e_healfactor": 0,
-
 	"u_hitmod": 0,
-
 	"e_hitmod": 0,
-
 	"u_critmod": 0,
-
 	"e_critmod": 0,
-
 	"u_avomod": 0,
-
 	"e_avomod": 0,
-
 	"u_ddgmod": 0,
-
 	"e_ddgmod": 0,
-
 	"physmag": false,
-
    	"u_damagemod": "0",
-
         "e_damagemod": "0",
-
 	"u_stat_target": "Spd",
-
 	"e_stat_target": "none",
-
 	"u_stat_targetmod": "2",
-
 	"e_stat_targetmod": 0,
-
 	"children_skills": []
-
 }
 ```
