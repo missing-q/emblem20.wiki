@@ -35,3 +35,6 @@ Skills generally look something like this:
 	"children_skills": []
 }
 ```
+The most important part is to remember to copy the **entire thing**! If you don't, the script will crash. 
+
+Have fun!
