@@ -2,7 +2,10 @@ Skills in Emblem20 can by added by copying the proper text for each skill into t
 Skills generally look something like this:
 
 **Speedtaker:**
-`{
+
+```
+
+{
 	"triggertime": "after",
 
 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
@@ -57,4 +60,5 @@ Skills generally look something like this:
 
 	"children_skills": []
 
-}`
+}
+```
