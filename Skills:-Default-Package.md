@@ -80,3 +80,50 @@ _When user triggers the battle, damage +4._
 	"children_skills": []
 }
 ```
+**Prescient Victory**
+
+_When user triggers the battle, damage +4._
+```
+{
+        "name": "Prescient Victory",
+	"triggertime": "before",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "user",
+	"radius_effect": "none",
+	"physmagcond": false,
+        "killcond": false,
+        "rng": "none",
+        "rngmod": 0,
+   	"u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+	"physmag": false,
+   	"u_damagemod": "4",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+	"children_skills": []
+}
+```
+**Potent Potion:**
+
+_Increases the effects of restoration and stat boosting items by 1.5._
+```
+No skill text for this skill. :(
+```
+**Quick Salve:**
+
+_After consuming HP-restorative or stat boosting items, user can perform another action._
+```
+No skill text for this skill. :(
+```
