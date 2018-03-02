@@ -34,3 +34,11 @@ Skills are laid out in this format:
 }
 ```
 But it's a little more specific than that. Let's break it down.
+
+## Conditional keys
+"triggertime" to "rngmod" are _conditional_ parameters for a skill- the values of these keys are what the skills system checks against to determine if the skill even executes in the first place.
+
+### triggertime
+_Values -_ `"before", "during", "after", "command"`
+
+Triggertime determines when in one round of battle your skill activates. If it's _before_, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins.
