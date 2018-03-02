@@ -1,4 +1,4 @@
-# Making Custom Skills
+
 This guide assumes you have some basic programming knowledge, as that is necessary to make custom skills- if you don't, I suggest you check out [Mozilla's guide to Javascript](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps), as that should give you all the knowledge you need.
 Skills are laid out in this format:
 ```
