@@ -14,7 +14,7 @@ Skills are laid out in this format:
         "rng": "string",
         "rngmod": float-or-int,
         "radius": int,
-	"radius_effect": "string",
+	"radius_effect": "string with [array] inside",
    	"u_healfactor": float-or-int,
 	"e_healfactor": float-or-int,
 	"u_hitmod": float-or-int,
