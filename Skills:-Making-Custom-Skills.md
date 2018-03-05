@@ -76,4 +76,4 @@ Rng and rngmod work in tandem to provide a final RNG threshold for skills that a
 _Values -_ `0 or any positive integer` & `"[ stat variable , expression]"`
 
 _Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC`
-
+_Expression Variables -_ `HPcurrStat, StrStat, MagStat, SklStat, SpdStat, LckStat, DefStat, ResStat`
