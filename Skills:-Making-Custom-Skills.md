@@ -74,5 +74,6 @@ Rng and rngmod work in tandem to provide a final RNG threshold for skills that a
 
 ### radius & radius_effect
 _Values -_ `0 or any positive integer` & `"[ stat variable , expression]"`
+
 _Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC`
 
