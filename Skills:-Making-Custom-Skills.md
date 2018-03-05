@@ -8,13 +8,13 @@ Skills are laid out in this format:
 	"u_wepreq": [array],
 	"e_wepreq": [array],
 	"whotriggered": "string",
-	"radius": int,
-	"radius_effect": "string",
 	"u_physmagcond": boolean,
 	"e_physmagcond": boolean,
         "killcond": boolean,
         "rng": "string",
         "rngmod": float-or-int,
+        "radius": int,
+	"radius_effect": "string",
    	"u_healfactor": float-or-int,
 	"e_healfactor": float-or-int,
 	"u_hitmod": float-or-int,
@@ -47,9 +47,16 @@ _Values -_ `"before", "during", "after", "command", "any"`
 Triggertime determines when in one round of battle your skill activates. If it's _before_, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's _during_, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's _after_, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's _command_, it's a skill like  [Rally Luck](http://fireemblem.wikia.com/wiki/Rally_Luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. _Any_ means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](https://fireemblemwiki.org/wiki/Aether) skill.
 
 ### u_wepreq, e_wepreq
-_Values-_ `"Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods" (List may vary based on package)`
+_Values -_ `"Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods" (List may vary based on package)`
 
-u_wepreq and e_wepreq determine what user or enemy weapons are able to trigger the skill. They act as lists of weapons that can trigger the skill, so most of the time, they'll be arrays containing all of the possible weapon types for your respective package. If you want the skill to be triggered only when the enemy or user uses any number of specific weapon types, simply omit the weapon types you don't want.
+U_wepreq and e_wepreq determine what user or enemy weapons are able to trigger the skill. They act as lists of weapons that can trigger the skill, so most of the time, they'll be arrays containing all of the possible weapon types for your respective package. If you want the skill to be triggered only when the enemy or user uses any number of specific weapon types, simply omit the weapon types you don't want.
 
 ### whotriggered
-_Values-_ `"attacker", "defender", "either"`
+_Values -_ `"attacker", "defender", "either"`
+
+Whotriggered is a conditional key that the system checks against to see what unit is triggering the skill. Look for language like "when _user triggers_ the battle", or "when _enemy triggers_ the battle", which correspond to the values of `attacker` and `defender`, respectively. If the skill description contains neither of those, it's probably either, which is guaranteed to pass in every situation.
+
+### radius
+_Values -_ '0, all positive integers'
+
+Radius is a conditional
