@@ -14,7 +14,7 @@ Skills are laid out in this format:
         "rng": "string",
         "rngmod": float-or-int,
         "radius": int,
-	"radius_effect": "string with [array] inside" or "string"
+	"radius_effect": "string with [array] inside"-or-"string"
 	"u_hitmod": float-or-int,
 	"e_hitmod": float-or-int,
 	"u_critmod": float-or-int,
@@ -29,8 +29,8 @@ Skills are laid out in this format:
         "e_damagemod": "string with expression inside",
 	"u_stat_target": "string",
 	"e_stat_target": "string",
- 	"u_stat_targetmod": "string with expression inside" or float/int,
-  	"e_stat_targetmod": "string with expression inside" or float/int,
+ 	"u_stat_targetmod": "string with expression inside"-or-float/int,
+  	"e_stat_targetmod": "string with expression inside"-or-float/int,
 	"children_skills": [array]
 }
 ```
@@ -42,7 +42,7 @@ But it's a little more specific than that. Let's break it down.
 ### triggertime
 _Values -_ `"before", "during", "after", "command", "any"`
 
-Triggertime determines when in one round of battle your skill activates. If it's _before_, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's _during_, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's _after_, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's _command_, it's a skill like  [Rally Luck](http://fireemblem.wikia.com/wiki/Rally_Luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. _Any_ means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](https://fireemblemwiki.org/wiki/Aether) skill.
+Triggertime determines when in one round of battle your skill activates. If it's _before_, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's _during_, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's _after_, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's _command_, it's a skill like  [Rally Luck](http://fireemblem.wikia.com/wiki/Rally_Luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. _Any_ means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](http://fireemblem.wikia.com/wiki/Aether) skill.
 
 ### u_wepreq, e_wepreq
 _Values -_ `"Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods" (List may vary based on package)`
@@ -57,4 +57,22 @@ Whotriggered is a conditional key that the system checks against to see what uni
 ### u_physmagcond, e_physmagcond
 _Values -_ `"Physical", "Magical", false`
 
-U_physmagcond and e_physmagcond check for if either unit's attack is physical or magical (false if there is no check in the first place).
+U_physmagcond and e_physmagcond check for if either unit's attack is physical or magical (false if there is no check in the first place). If it's _not_ false, then it checks if the given unit's damage type is the same as the provided parameter, and if not, the skill won't activate. Skills like [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic) make use of the u/e_physmagcond checks.
+
+### killcond
+_Values -_ `true, false`
+
+Killcond checks to see if the enemy is defeated when battle has concluded. Think -taker skills like [Speedtaker](http://fireemblem.wikia.com/wiki/Speedtaker) or [Strengthtaker](http://fireemblem.wikia.com/wiki/Strengthtaker). Because it checks to see if the enemy is defeated when the battle has concluded, the triggertime for skills where this condition is true will _always_ be `"after"`.
+
+### rng & rngmod
+_Values -_ ` "Skill", "Luck", "any"` & `any real number`
+
+Rng and rngmod work in tandem to provide a final RNG threshold for skills that activate based on random chance. If your skill makes use of rng and rngmod, it's likely a battle skill like [Rend Heaven](http://fireemblem.wikia.com/wiki/Rend_Heaven) or [Lethality](http://fireemblem.wikia.com/wiki/Lethality). Rng's values determine if the skill is an RNG skill in the first place, and if so, then what stat it bases its value off of- Skill or Luck. Rngmod is the multiplier for RNG, and can be any real number, with the final RNG threshold being rng * rngmod. If the random number rolled is lower than the threshold, the skill executes.
+
+## Descriptive keys
+"radius" to "children-skills" are what actually tell the system what the skill _does_- what effects it has on different units. The _variables_ provided underneath some skills are the variables you can use in expressions when appropriate and when the parameter specifications ask for one. Note that any and all expressions _must_ be contained within strings, due to the limitations of JSON and internal operations in the skills system.
+
+### radius & radius_effect
+_Values -_ `0 or any positive integer` & `"[ stat variable , expression]"`
+_Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC`
+
