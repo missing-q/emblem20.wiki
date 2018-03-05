@@ -8,8 +8,8 @@ Skills are laid out in this format:
 	"u_wepreq": [array],
 	"e_wepreq": [array],
 	"whotriggered": "string",
-	"u_physmagcond": boolean,
-	"e_physmagcond": boolean,
+	"u_physmagcond": "string",
+	"e_physmagcond": "string",
         "killcond": boolean,
         "rng": "string",
         "rngmod": float-or-int,
@@ -56,7 +56,7 @@ _Values -_ `"attacker", "defender", "either"`
 
 Whotriggered is a conditional key that the system checks against to see what unit is triggering the skill. Look for language like "when _user triggers_ the battle", or "when _enemy triggers_ the battle", which correspond to the values of `attacker` and `defender`, respectively. If the skill description contains neither of those, it's probably either, which is guaranteed to pass in every situation.
 
-### radius
-_Values -_ '0, all positive integers'
+### u_physmagcond, e_physmagcond
+_Values -_ `"Physical", "Magical"`
 
-Radius is a conditional
+U_physmagcond and e_physmagcond determine whether 
