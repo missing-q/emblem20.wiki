@@ -31,6 +31,7 @@ Skills are laid out in this format:
 	"e_stat_target": "string",
  	"u_stat_targetmod": "string with expression inside"-or-float/int,
   	"e_stat_targetmod": "string with expression inside"-or-float/int,
+        "attack_multiplier" int,
 	"children_skills": [array]
 }
 ```
