@@ -66,9 +66,9 @@ _Values -_ `true, false`
 Killcond checks to see if the enemy is defeated when battle has concluded. Think -taker skills like [Speedtaker](http://fireemblem.wikia.com/wiki/Speedtaker) or [Strengthtaker](http://fireemblem.wikia.com/wiki/Strengthtaker). Because it checks to see if the enemy is defeated when the battle has concluded, the triggertime for skills where this condition is true will _always_ be `"after"`.
 
 ### rng & rngmod
-_Values -_ ` "Skill", "Luck", "any"` & `any real number`
+_Values -_ ` "Skill", "Luck", "none"` & `any real number`
 
-Rng and rngmod work in tandem to provide a final RNG threshold for skills that activate based on random chance. If your skill makes use of rng and rngmod, it's likely a battle skill like [Rend Heaven](http://fireemblem.wikia.com/wiki/Rend_Heaven) or [Lethality](http://fireemblem.wikia.com/wiki/Lethality). Rng's values determine if the skill is an RNG skill in the first place, and if so, then what stat it bases its value off of- Skill or Luck. Rngmod is the multiplier for RNG, and can be any real number, with the final RNG threshold being rng * rngmod. If the random number rolled is lower than the threshold, the skill executes.
+Rng and rngmod work in tandem to provide a final RNG threshold for skills that activate based on random chance. If your skill makes use of rng and rngmod, it's likely a battle skill like [Rend Heaven](http://fireemblem.wikia.com/wiki/Rend_Heaven) or [Lethality](http://fireemblem.wikia.com/wiki/Lethality). Rng's values determine if the skill is an RNG skill in the first place (if not, then it should be `"none"`), and if so, then what stat it bases its value off of- Skill or Luck. Rngmod is the multiplier for RNG, and can be any real number, with the final RNG threshold being rng * rngmod. If the random number rolled is lower than the threshold, the skill executes.
 
 ## Descriptive keys
 "radius" to "children-skills" are what actually tell the system what the skill _does_- what effects it has on different units. The _variables_ provided underneath some skills are the variables you can use in expressions when appropriate and when the parameter specifications ask for one. Note that any and all expressions _must_ be contained within strings, due to the limitations of JSON and internal operations in the skills system.
