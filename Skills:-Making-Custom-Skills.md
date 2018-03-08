@@ -79,3 +79,23 @@ _Values -_ `0 or any positive integer` & `"[ stat variable , expression]"`
 _Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC` (Hit, Crit, Avo, Ddg currently unavailable for use)
 
 _Expression Variables -_ `HPcurrStat, StrStat, MagStat, SklStat, SpdStat, LckStat, DefStat, ResStat, HitStat, CritStat, AvoStat, DdgStat` (Hit, Crit, Avo, Ddg currently unavailable for use)
+
+Radius and radius_effect are fairly self-explanatory- any skills that apply effects to other units within a given radius make use of these parameters. A couple things to note:
+* Due to the lack of pre-programmed unit allegiances, radius_effect applies to _all_ units within the given radius, slightly changing the effects of the skill. This may be subject to change in the future, but it's unlikely to, given the amount of work that would go into doing so. 
+* Because of how the system assesses which units are within the radius and how the effects are applied, there may be some significant lag if there are many units in a campaign or within an active radius.
+* Just to clarify, radius uses the same [Manhattan Distance](https://en.wikipedia.org/wiki/Taxicab_geometry) system as the rest of FE. Any skills calling for "all adjacent units" should have a radius of 1.
+
+### u_hitmod, e_hitmod, u_critmod, e_critmod, u_avomod, e_avomod, u_ddgmod, e_ddgmod
+_Values_- `any real number`
+
+These modify hit, crit, avoid, and dodge (sometimes called critical avoid) for both the skill user and the opposing unit. Not much to talk about here.
+
+### u_physmag, e_physmag
+_Values_- `false`
+
+These are legacy parameters that don't actually do anything, I believe, but just to be safe, keep their value at false.
+
+### u_damagemod, e_damagemod
+_Values_- `"expression"`
+
+_Expression Variables_- `RNGSklU, RNGLckU, PhysmagU, PhysmagE`
