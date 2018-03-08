@@ -15,6 +15,8 @@ Skills are laid out in this format:
         "rngmod": float-or-int,
         "radius": int,
 	"radius_effect": "string with [array] inside"-or-"string"
+        "u_healfactor": "string with expression inside"-or-float/int,
+	"e_healfactor": "string with expression inside"-or-float/int,,
 	"u_hitmod": float-or-int,
 	"e_hitmod": float-or-int,
 	"u_critmod": float-or-int,
@@ -25,14 +27,14 @@ Skills are laid out in this format:
 	"e_ddgmod": float-or-int,
 	"u_physmag": boolean,
 	"e_physmag": boolean,
-   	"u_damagemod": "string with expression inside",
-        "e_damagemod": "string with expression inside",
+   	"u_damagemod": "string with expression inside"-or-float/int,
+        "e_damagemod": "string with expression inside"-or-float/int,
 	"u_stat_target": "string",
 	"e_stat_target": "string",
  	"u_stat_targetmod": "string with expression inside"-or-float/int,
   	"e_stat_targetmod": "string with expression inside"-or-float/int,
         "attack_multiplier": int,
-	"children_skills": [array]
+	"children_skills": [array with {objects} inside]
 }
 ```
 But it's a little more specific than that. Let's break it down.
