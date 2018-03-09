@@ -78,9 +78,9 @@ Rng and rngmod work in tandem to provide a final RNG threshold for skills that a
 ### radius & radius_effect
 _Values -_ `0 or any positive integer` & `"[ stat variable , expression]"`
 
-_Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC` (Hit, Crit, Avo, Ddg currently unavailable for use)
+_Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC`
 
-_Expression Variables -_ `HPcurrStat, StrStat, MagStat, SklStat, SpdStat, LckStat, DefStat, ResStat, HitStat, CritStat, AvoStat, DdgStat` (Hit, Crit, Avo, Ddg currently unavailable for use)
+_Expression Variables -_ `HPcurrStat, StrStat, MagStat, SklStat, SpdStat, LckStat, DefStat, ResStat, HitStat, CritStat, AvoStat, DdgStat`
 
 Radius and radius_effect are fairly self-explanatory- any skills that apply effects to other units within a given radius make use of these parameters. A couple things to note:
 * Due to the lack of pre-programmed unit allegiances, radius_effect applies to _all_ units within the given radius, slightly changing the effects of the skill. This may be subject to change in the future, but it's unlikely to, given the amount of work that would go into doing so. 
@@ -100,4 +100,4 @@ These are legacy parameters that don't actually do anything, I believe, but just
 ### u_damagemod, e_damagemod
 _Values_- `"expression"`
 
-_Expression Variables_- `RNGSklU, RNGLckU, PhysmagU, PhysmagE`
+_Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
