@@ -37,7 +37,7 @@ Skills are laid out in this format:
 	"children_skills": [array with {objects} inside]
 }
 ```
-But it's a little more specific than that. Let's break it down.
+But it's a little more specific than that. Let's break it down. Something important to note is that for all skills, anything with a name containing **u_ , _u, or U** applies to the skill **user**, and anything with a name containing **e_ , _e, or E** applies to the skill user's **enemy**.
 
 ## Conditional keys
 "triggertime" to "rngmod" are _conditional_ parameters for a skill- the values of these keys are what the skills system checks against to determine if the skill even executes in the first place.
@@ -110,3 +110,10 @@ _Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Ma
 Damagemod and healfactor modify how much damage the attack does and if/how much HP gets restored for both parties, respectively. There's a lot you can do with the variables you're given; have fun! Some quick notes on those as well:
 * PhysmagU and PhysmagE return the raw numeric value of the respective unit's Strength or Magical stat, based on their attack type.
 * PhysmaginvU and PhysmaginvE return the raw numeric value of the inverse stat of their respective unit's attack type- Strength if it's a magical attack, Magic if it's a physical attack.
+
+### u_stat_target, e_stat_target & u_stat_targetmod, e_stat_targetmod
+_Values_- `"stat variable"` & `"expression" or any real number`
+
+_Stat Variables_- `HPU, HPE, StrU, StrE, MagU, MagE, SklU, SklE, SpdU, SpdE, LckU, LckE, DefU, DefE, ResU, ResE`
+
+_Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
