@@ -73,7 +73,11 @@ _Values -_ ` "Skill", "Luck", "none"` & `any real number`
 Rng and rngmod work in tandem to provide a final RNG threshold for skills that activate based on random chance. If your skill makes use of rng and rngmod, it's likely a battle skill like [Rend Heaven](http://fireemblem.wikia.com/wiki/Rend_Heaven) or [Lethality](http://fireemblem.wikia.com/wiki/Lethality). Rng's values determine if the skill is an RNG skill in the first place (if not, then it should be `"none"`), and if so, then what stat it bases its value off of- Skill or Luck. Rngmod is the multiplier for RNG, and can be any real number, with the final RNG threshold being rng * rngmod. If the random number rolled is lower than the threshold, the skill executes.
 
 ## Descriptive keys
-"radius" to "children-skills" are what actually tell the system what the skill _does_- what effects it has on different units. The _variables_ provided underneath some skills are the variables you can use in expressions when appropriate and when the parameter specifications ask for one. Note that any and all expressions _must_ be contained within strings, due to the limitations of JSON and internal operations in the skills system.
+"radius" to "children-skills" are what actually tell the system what the skill _does_- what effects it has on different units. The _variables_ provided underneath some skills are the variables you can use in expressions when appropriate and when the parameter specifications ask for one. 
+
+Note that any and all expressions _must_ be contained within strings, due to the limitations of JSON and internal operations in the skills system. All expression variables get the raw numeric _total_ values of their respective stat, not the buff/debuff or personal values. All stat variables get the buff/debuff column of their stat as objects in order to perform whatever operations are specified by the skill.
+
+**In essence: Stat and expression variables are completely incompatible datatypes; please do not try to mix them or use one in the other.** This shouldn't be too much of an issue, but it's something I wanted to note. 
 
 ### radius & radius_effect
 _Values -_ `0 or any positive integer` & `"[ stat variable , expression]"`
@@ -85,6 +89,7 @@ _Expression Variables -_ `HPcurrStat, StrStat, MagStat, SklStat, SpdStat, LckSta
 Radius and radius_effect are fairly self-explanatory- any skills that apply effects to other units within a given radius make use of these parameters. A couple things to note:
 * Due to the lack of pre-programmed unit allegiances, radius_effect applies to _all_ units within the given radius, slightly changing the effects of the skill. This may be subject to change in the future, but it's unlikely to, given the amount of work that would go into doing so. 
 * Because of how the system assesses which units are within the radius and how the effects are applied, there may be some significant lag if there are many units in a campaign or within an active radius.
+* Radius_effect[0], the stat variable, tells the system **what stat** should be affected by the radius, while radius_effect[1], the expression, tells the system **how** that stat should be affected.
 * Just to clarify, radius uses the same [Manhattan Distance](https://en.wikipedia.org/wiki/Taxicab_geometry) system as the rest of FE. Any skills calling for "all adjacent units" should have a radius of 1.
 
 ### u_hitmod, e_hitmod, u_critmod, e_critmod, u_avomod, e_avomod, u_ddgmod, e_ddgmod
@@ -97,7 +102,11 @@ _Values_- `false`
 
 These are legacy parameters that don't actually do anything, I believe, but just to be safe, keep their value at false.
 
-### u_damagemod, e_damagemod
+### u_damagemod, e_damagemod, u_healfactor, e_healfactor
 _Values_- `"expression"`
 
 _Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
+
+Damagemod and healfactor modify how much damage the attack does and if/how much HP gets restored for both parties, respectively. There's a lot you can do with the variables you're given; have fun! Some quick notes on those as well:
+* PhysmagU and PhysmagE return the raw numeric value of the respective unit's Strength or Magical stat, based on their attack type.
+* PhysmaginvU and PhysmaginvE return the raw numeric value of the inverse stat of their respective unit's attack type- Strength if it's a magical attack, Magic if it's a physical attack.
