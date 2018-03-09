@@ -45,7 +45,7 @@ But it's a little more specific than that. Let's break it down. Something import
 ### triggertime
 _Values -_ `"before", "during", "after", "command", "any"`
 
-Triggertime determines when in one round of battle your skill activates. If it's _before_, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's _during_, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's _after_, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's _command_, it's a skill like  [Rally Luck](http://fireemblem.wikia.com/wiki/Rally_Luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. _Any_ means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](http://fireemblem.wikia.com/wiki/Aether) skill.
+Triggertime determines when in one round of battle your skill activates. If it's `before`, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's `during`, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's `after`, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's `command`, it's a skill like  [Rally Luck](http://fireemblem.wikia.com/wiki/Rally_Luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. `Any` means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](http://fireemblem.wikia.com/wiki/Aether) skill.
 
 ### u_wepreq, e_wepreq
 _Values -_ `"Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods" (List may vary based on package)`
@@ -114,6 +114,24 @@ Damagemod and healfactor modify how much damage the attack does and if/how much 
 ### u_stat_target, e_stat_target & u_stat_targetmod, e_stat_targetmod
 _Values_- `"stat variable"` & `"expression" or any real number`
 
-_Stat Variables_- `HPU, HPE, StrU, StrE, MagU, MagE, SklU, SklE, SpdU, SpdE, LckU, LckE, DefU, DefE, ResU, ResE`
+_Stat Variables_- `StrU, StrE, MagU, MagE, SklU, SklE, SpdU, SpdE, LckU, LckE, DefU, DefE, ResU, ResE`
 
 _Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
+
+U_stat_target, e_stat_target, u_stat_targetmod, and e_stat_targetmod are for single-target stat modifiers (think skills like [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance)). U_stat_targetmod and e_stat_targetmod can be either any real number or any expression (with plenty of expression variables to use this time as well). Have fun!
+
+### attack_multiplier
+_Values_-`any positive integer`
+
+Attack_multiplier is for skills like [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill)) that allow the user to attack more times than is normally possible within one round of combat. 
+
+### children_skills
+_Values_-`[any number of skill objects]`
+
+Children_skills is for skills like [Aether](http://fireemblem.wikia.com/wiki/Aether) that call other skills (Sol and Luna, in this case). Note that typically, regardless of what the skill's triggertime value is, as a child skill, it should always be `any`. 
+
+***
+
+And now you've made your custom skill! 
+
+If there are other any questions, suggestions, etc. that you might have, contact me at ivybetterit@gmail.com or on Discord as Missing#1979.
