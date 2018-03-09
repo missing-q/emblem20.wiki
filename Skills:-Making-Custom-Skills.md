@@ -39,7 +39,7 @@ Skills are laid out in this format:
 ```
 But it's a little more specific than that. Let's break it down. Something important to note is that for all skills, anything with a name containing **u_ , _u, or U** applies to the skill **user**, and anything with a name containing **e_ , _e, or E** applies to the skill user's **enemy**.
 
-## Conditional keys
+# Conditional keys
 "triggertime" to "rngmod" are _conditional_ parameters for a skill- the values of these keys are what the skills system checks against to determine if the skill even executes in the first place.
 
 ### triggertime
@@ -72,7 +72,7 @@ _Values -_ ` "Skill", "Luck", "none"` & `any real number`
 
 Rng and rngmod work in tandem to provide a final RNG threshold for skills that activate based on random chance. If your skill makes use of rng and rngmod, it's likely a battle skill like [Rend Heaven](http://fireemblem.wikia.com/wiki/Rend_Heaven) or [Lethality](http://fireemblem.wikia.com/wiki/Lethality). Rng's values determine if the skill is an RNG skill in the first place (if not, then it should be `"none"`), and if so, then what stat it bases its value off of- Skill or Luck. Rngmod is the multiplier for RNG, and can be any real number, with the final RNG threshold being rng * rngmod. If the random number rolled is lower than the threshold, the skill executes.
 
-## Descriptive keys
+# Descriptive keys
 "radius" to "children-skills" are what actually tell the system what the skill _does_- what effects it has on different units. The _variables_ provided underneath some skills are the variables you can use in expressions when appropriate and when the parameter specifications ask for one. 
 
 Note that any and all expressions _must_ be contained within strings, due to the limitations of JSON and internal operations in the skills system. All expression variables get the raw numeric _total_ values of their respective stat, not the buff/debuff or personal values. All stat variables get the buff/debuff column of their stat as objects in order to perform whatever operations are specified by the skill.
