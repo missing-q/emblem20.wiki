@@ -134,4 +134,4 @@ Children_skills is for skills like [Aether](http://fireemblem.wikia.com/wiki/Aet
 
 And now you've made your custom skill! 
 
-If there are other any questions, suggestions, etc. that you might have, contact me at ivybetterit@gmail.com or on Discord as Missing#1979.
+If there are other any questions, suggestions, etc. that you might have, contact me at missing.qqq@gmail.com or on Discord as Missing#1979.
