@@ -10,8 +10,8 @@ Skills in Emblem20 can be added by adding a new Ability to your character (found
 
 ![yay](https://cdn.discordapp.com/attachments/340557696275054612/418907280919101451/skilltext.PNG)
 
- From a technical perspective, skills are JSON objects composed of different parameters that inform its behaviors to the system, though this isn't something you should be concerned about unless you're interested in making your own custom skills- in which case, check out the relevant page. (To be added).
-S
+ From a technical perspective, skills are JSON objects composed of different parameters that inform its behaviors to the system, though this isn't something you should be concerned about unless you're interested in making your own custom skills- in which case, check out [the relevant page](https://github.com/missing-q/emblem20/wiki/Skills:-Making-Custom-Skills).
+
 To find the skills from your game package, simply select the wiki page corresponding to your package. **Make sure to copy the entire skill into the Attributes and Abilities tab, or it it'll crash the API script.**
 
 Have fun!
