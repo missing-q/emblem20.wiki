@@ -104,23 +104,23 @@ No skill text for this skill. :(
 
 _Doubles the amount of Weapon EXP gained by the user._
 ```
-No skill text for this skill... yet. :( This skill uses features or parameters that have not yet been added to the skill system, but will soon!
+This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
 ```
 **Shelter:**
 
 _Shield an ally from all attacks this turn and take damage in their stead. The shielded ally cannot move or attack._
 ```
-No skill text for this skill... yet. :( This skill uses features or parameters that have not yet been added to the skill system, but will soon!
+This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
 ```
 **Outdoor Fighter:**
 
 _Increases Avoid and Hit by 10 when battling on outdoor maps._
 ```
-No skill text for this skill... yet. :( This skill uses features or parameters that have not yet been added to the skill system, but will soon!
+This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
 ```
 **Elbow Room:**
 
 _When user fights in terrain with no terrain effects, damage +3 during battles._
 ```
-No skill text for this skill... yet.This skill uses features or parameters that have not yet been added to the skill system.
+This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
 ```
