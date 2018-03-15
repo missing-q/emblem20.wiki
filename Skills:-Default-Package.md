@@ -105,22 +105,34 @@ No skill text for this skill. :(
 _Doubles the amount of Weapon EXP gained by the user._
 ```
 This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
+Missing feature/parameter: WEXPmod_u/WEXPmodE
 ```
 **Shelter:**
 
 _Shield an ally from all attacks this turn and take damage in their stead. The shielded ally cannot move or attack._
 ```
-This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
+No skill text for this skill. :( 
+Apply its effects manually by moving the Sheltering unit's token on top and to the front of the shielded unit. 
+(Shielded unit is still affected by AOE damage, so this isn't a foolproof option for now. Sorry!)
 ```
 **Outdoor Fighter:**
 
 _Increases Avoid and Hit by 10 when battling on outdoor maps._
 ```
 This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
+Missing feature/parameter: Stat modifier macro command
 ```
 **Elbow Room:**
 
 _When user fights in terrain with no terrain effects, damage +3 during battles._
 ```
 This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
+Missing feature/parameter: Stat modifier macro command
+```
+**Miracle:**
+
+_Allows the unit to survive with 1 HP when attacked with a fatal strike. The chance is (Luck%) if HP>1._
+```
+This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
+Missing feature/parameter: Customcond
 ```
