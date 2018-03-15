@@ -100,3 +100,27 @@ _After consuming HP-restorative or stat boosting items, user can perform another
 ```
 No skill text for this skill. :(
 ```
+**Discipline:**
+
+_Doubles the amount of Weapon EXP gained by the user._
+```
+No skill text for this skill... yet. :( This skill uses features or parameters that have not yet been added to the skill system, but will soon!
+```
+**Shelter:**
+
+_Shield an ally from all attacks this turn and take damage in their stead. The shielded ally cannot move or attack._
+```
+No skill text for this skill... yet. :( This skill uses features or parameters that have not yet been added to the skill system, but will soon!
+```
+**Outdoor Fighter:**
+
+_Increases Avoid and Hit by 10 when battling on outdoor maps._
+```
+No skill text for this skill... yet. :( This skill uses features or parameters that have not yet been added to the skill system, but will soon!
+```
+**Elbow Room:**
+
+_When user fights in terrain with no terrain effects, damage +3 during battles._
+```
+No skill text for this skill... yet.This skill uses features or parameters that have not yet been added to the skill system.
+```
