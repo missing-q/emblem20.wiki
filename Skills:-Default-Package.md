@@ -136,3 +136,17 @@ _Allows the unit to survive with 1 HP when attacked with a fatal strike. The cha
 This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
 Missing feature/parameter: Customcond
 ```
+**Healtouch:**
+
+_When the user is healing an ally, an extra 5 HP will be restored for that unit._
+```
+This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
+Missing feature/parameter: "staff" triggertime, Skills system in Staff command
+```
+**Rally Luck:**
+
+_Increase the Luck of all allies within a 3 tile radius by 8 points for one turn._
+```
+This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
+Missing feature/parameter: Skills system for command skills
+```
