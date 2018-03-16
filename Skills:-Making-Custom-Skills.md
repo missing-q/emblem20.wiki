@@ -11,7 +11,7 @@ Skills are laid out in this format:
 	"u_physmagcond": "string"-or-boolean,
 	"e_physmagcond": "string"-or-boolean,
         "killcond": boolean,
-        "customcond": "string with expression inside",
+        "customcond": "string with expression inside"-or-"string",
         "oddturncond": "string",
         "eventurncond": "string",
         "rng": "string",
