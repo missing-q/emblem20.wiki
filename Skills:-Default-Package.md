@@ -113,7 +113,7 @@ No skill text for this skill. :(
 _Doubles the amount of Weapon EXP gained by the user._
 ```
 This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
-Missing feature/parameter: WEXPmod_u/WEXPmodE
+Missing feature/parameter: WEXPmod_u
 ```
 **Shelter:**
 
