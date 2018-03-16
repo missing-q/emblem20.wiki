@@ -48,6 +48,10 @@ _When user triggers the battle, +15 hit and avoid._
 	"e_stat_target": "none",
  	"u_stat_targetmod": "0",
   	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+  	"expmod_e": 1,
+	"wexpmod_u": 1,
+  	"wexpmod_e": 1,
         "attack_multiplier": 0,
 	"children_skills": []
 }
@@ -90,6 +94,10 @@ _When user triggers the battle, damage +4._
 	"e_stat_target": "none",
  	"u_stat_targetmod": "0",
   	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+  	"expmod_e": 1,
+	"wexpmod_u": 1,
+  	"wexpmod_e": 1,
         "attack_multiplier": 0,
 	"children_skills": []
 }
