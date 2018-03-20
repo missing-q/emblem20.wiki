@@ -191,6 +191,42 @@ Missing feature/parameter: "staff" triggertime, Skills system in Staff command
 
 _Increase the Luck of all allies within a 3 tile radius by 8 points for one turn._
 ```
-This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
-Missing feature/parameter: Skills system for command skills
+{
+        "name": "Rally-Luck",
+	"triggertime": "command",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "attacker",
+	"u_physmagcond": false,
+	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": false,
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 3,
+	"radius_effect": "[LckC, 8]",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+        "attack_multiplier": 0,
+	"children_skills": []
+}
 ```
