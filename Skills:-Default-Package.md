@@ -177,8 +177,44 @@ Missing feature/parameter: Stat modifier macro command
 
 _Allows the unit to survive with 1 HP when attacked with a fatal strike. The chance is (Luck%) if HP>1._
 ```
-This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
-Missing feature/parameter: Customcond
+{
+        "name": "Miracle",
+	"triggertime": "during",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": false,
+	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "((HP_CurrU > 1) && (HP_CurrU - Dmg_E <= 0))",
+        "turncond": false,
+        "rng": "Luck",
+        "rngmod": 1,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": "0 - (HP_CurrU - Dmg_E) + 1 ",
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+        "attack_multiplier": 0,
+	"children_skills": []
+}
 ```
 **Healtouch:**
 
