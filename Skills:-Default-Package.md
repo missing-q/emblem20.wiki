@@ -291,7 +291,7 @@ Avoid -10, Dodge -10 to all enemies within a 3 tile radius. (I suggest using an 
 ```
 **Malefic Aura:**
 
-_ Enemies within a 2 tile radius receive 2 extra damage from magical attacks._
+_Enemies within a 2 tile radius receive 2 extra damage from magical attacks._
 ```
 {
         "name": "Malefic Aura",
