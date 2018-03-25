@@ -264,8 +264,8 @@ _Increase the Luck of all allies within a 3 tile radius by 8 points for one turn
 	"e_stat_target": "none",
  	"u_stat_targetmod": "0",
   	"e_stat_targetmod": 0,
-  	"expmod_u": 1,
-	"wexpmod_u": 1,
+  	"expmod_u": 0,
+	"wexpmod_u": 0,
 	"custom_string": "",
         "attack_multiplier": 0,
 	"children_skills": []
