@@ -49,6 +49,7 @@ _When user triggers the battle, +15 hit and avoid._
   	"e_stat_targetmod": 0,
   	"expmod_u": 1,
 	"wexpmod_u": 1,
+	"custom_string": "",
         "attack_multiplier": 0,
 	"children_skills": []
 }
@@ -92,6 +93,7 @@ _When user triggers the battle, damage +4._
   	"e_stat_targetmod": 0,
   	"expmod_u": 1,
 	"wexpmod_u": 1,
+	"custom_string": "",
         "attack_multiplier": 0,
 	"children_skills": []
 }
@@ -147,6 +149,7 @@ _Doubles the amount of Weapon EXP gained by the user._
   	"e_stat_targetmod": 0,
   	"expmod_u": 1,
 	"wexpmod_u": 2,
+	"custom_string": "",
         "attack_multiplier": 0,
 	"children_skills": []
 }
@@ -212,6 +215,7 @@ _Allows the unit to survive with 1 HP when attacked with a fatal strike. The cha
   	"e_stat_targetmod": 0,
   	"expmod_u": 1,
 	"wexpmod_u": 1,
+	"custom_string": "",
         "attack_multiplier": 0,
 	"children_skills": []
 }
@@ -262,6 +266,7 @@ _Increase the Luck of all allies within a 3 tile radius by 8 points for one turn
   	"e_stat_targetmod": 0,
   	"expmod_u": 1,
 	"wexpmod_u": 1,
+	"custom_string": "",
         "attack_multiplier": 0,
 	"children_skills": []
 }
