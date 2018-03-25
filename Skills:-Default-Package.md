@@ -166,15 +166,17 @@ Apply its effects manually by moving the Sheltering unit's token on top and to t
 
 _Increases Avoid and Hit by 10 when battling on outdoor maps._
 ```
-This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
-Missing feature/parameter: Stat modifier macro command
+No skill text for this skill. :( 
+Apply its effects manually by using the stat modifier macro command:
+Avoid + 10, Hit + 10
 ```
 **Elbow Room:**
 
 _When user fights in terrain with no terrain effects, damage +3 during battles._
 ```
-This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
-Missing feature/parameter: Stat modifier macro command
+No skill text for this skill. :( 
+Apply its effects manually by using the stat modifier macro command:
+Damage + 3
 ```
 **Miracle:**
 
@@ -266,6 +268,66 @@ _Increase the Luck of all allies within a 3 tile radius by 8 points for one turn
   	"e_stat_targetmod": 0,
   	"expmod_u": 0,
 	"wexpmod_u": 0,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+**Hex:**
+
+_Avoid -15 to all adjacent enemies._
+```
+No skill text for this skill. :( 
+Apply its effects manually by using the stat modifier macro command:
+Avoid -15 to all adjacent enemy units. (I suggest using an aura for this one)
+```
+**Anathema:**
+
+_Avoid and Dodge -10 to all enemies within a 3 tile radius._
+```
+No skill text for this skill. :( 
+Apply its effects manually by using the stat modifier macro command:
+Avoid -10, Dodge -10 to all enemies within a 3 tile radius. (I suggest using an aura for this one)
+```
+**Malefic Aura:**
+
+_ Enemies within a 2 tile radius receive 2 extra damage from magical attacks._
+```
+{
+        "name": "Malefic Aura",
+	"triggertime": "before",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": "Magical",
+	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "ManhDist(Usertoken, Enemtoken) <= 2",
+        "turncond": false,
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "2",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
 	"custom_string": "",
         "attack_multiplier": 0,
 	"children_skills": []
