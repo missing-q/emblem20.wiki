@@ -12,7 +12,7 @@ Skills are laid out in this format:
 	"e_physmagcond": "string"-or-boolean,
         "killcond": boolean,
         "customcond": "string with expression inside"-or-"string",
-        "turncond": "string"-or-boolean,
+        "turncond": "string with expression inside"-or-"string",
         "rng": "string",
         "rngmod": float-or-int,
         "radius": int,
