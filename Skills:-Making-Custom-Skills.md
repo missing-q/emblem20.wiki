@@ -48,7 +48,7 @@ But it's a little more specific than that. Let's break it down. Something import
 "triggertime" to "rngmod" are _conditional_ parameters for a skill- the values of these keys are what the skills system checks against to determine if the skill even executes in the first place.
 
 ### triggertime
-_Values -_ `"before", "during", "after", "command", "any"`
+_Values -_ `"before", "during", "after", "command", "any", "staff", "turn"`
 
 Triggertime determines when in one round of battle your skill activates. If it's `before`, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's `during`, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's `after`, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's `command`, it's a skill like  [Rally Luck](http://fireemblem.wikia.com/wiki/Rally_Luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. `Any` means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](http://fireemblem.wikia.com/wiki/Aether) skill.
 
