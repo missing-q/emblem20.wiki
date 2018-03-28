@@ -135,9 +135,11 @@ _Values_-`[any number of skill objects]`
 
 Children_skills is for skills like [Aether](http://fireemblem.wikia.com/wiki/Aether) that call other skills (Sol and Luna, in this case). Note that typically, regardless of what the skill's triggertime value is, as a child skill, it should always be `any`. 
 
-***
-
 ## Other notes
+
 * Making command, staff, and turn-trigger skills specifically is different than making a normal skill. For command and staff skills, things such as `u_damagemod` or `killcond` will just be ignored by the system, since it triggers _outside of a combative context_. For turn-trigger skills, all parameters pertaining the the _enemy_ unit will be ignored (anything like paramE or e_param), because turn-trigger skills only apply to the skill owner.
+* For parsing expressions inside strings, Emblem20 uses the [eval()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) function. Typically, using eval() is considered a very big no-no, as it allows for potential arbitrary code execution from outside parties using malicious attacks. However, given the fact that Roll20's API executes within a sandbox instead of a browser context, and that the ability to parse strings is necessary for Emblem20 to be able to evaluate expressions that use variables outside of the given JSON object (which is used in many skills), I feel that its need is warranted in this case. Still, be careful of what you're doing in string-expressions! Emblem20 is not responsible for any malicious code that may be run using this feature.
+
+***
 
 If there are other any questions, suggestions, etc. that you might have, contact me at missing.qqq@gmail.com or on Discord as Missing#1979.
