@@ -137,6 +137,7 @@ Children_skills is for skills like [Aether](http://fireemblem.wikia.com/wiki/Aet
 
 ***
 
-And now you've made your custom skill! 
+## Other notes
+* Making command, staff, and turn-trigger skills specifically is different than making a normal skill. For command and staff skills, things such as `u_damagemod` or `killcond` will just be ignored by the system, since it triggers _outside of a combative context_. For turn-trigger skills, all parameters pertaining the the _enemy_ unit will be ignored (anything like paramE or e_param), because turn-trigger skills only apply to the skill owner.
 
 If there are other any questions, suggestions, etc. that you might have, contact me at missing.qqq@gmail.com or on Discord as Missing#1979.
