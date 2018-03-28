@@ -6,7 +6,7 @@ Mostly Awakening/Fates skills in here, plus a handful of custom ones (as is per 
 ## Class Skills
 **Null**
 
-_This skill executes always and does nothing. This is just for my own reference for making new skills! :o_
+_This skill executes always and does nothing. This is just for my own reference when making new skills! :o_
 ```
 {
         "name": "null",
