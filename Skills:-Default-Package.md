@@ -4,6 +4,51 @@ Mostly Awakening/Fates skills in here, plus a handful of custom ones (as is per 
 **As always, remember to copy _all_ of the text for the skill, or it won't work!**
 
 ## Class Skills
+**Null**
+
+_This skill does absolutely nothing whatsoever; this is just for my own reference._
+```
+{
+        "name": "null",
+	"triggertime": "any",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": false,
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
 **Skill +2:**
 
 _+2 to user's personal Skill stat._
