@@ -18,7 +18,7 @@ _This skill executes always and does nothing. This is just for my own reference 
  	"e_physmagcond": false,
         "killcond": false,
         "customcond": "none",
-        "turncond": false,
+        "turncond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
