@@ -600,5 +600,6 @@ _Increases user's damage output by 4 on even-numbered turns._
 _Deals effective damage to Beast units._
 
 ```
-No skill text for this skill. :( Apply its effects manually on your character sheet.
+No skill text for this skill. The system will apply the effects automatically, so just make an empty
+skill on your character sheet.
 ```
