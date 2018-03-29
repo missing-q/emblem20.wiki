@@ -453,6 +453,13 @@ _Increases the user's Crit by 5._
 No skill text for this skill. :( Apply its effects manually with the stat modifier macro command.
 ```
 
+### Strength +2:
+
+_+2 to user's personal HP stat._
+```
+No skill text for this skill. :( Apply its effects manually on your character sheet.
+```
+
 ### Camaraderie
 
 _Recover 10% HP at the beginning of a turn if there are allies within a 2 tile radius._
@@ -541,4 +548,57 @@ _Recover 40% HP at the beginning of odd-numbered turns._
         "attack_multiplier": 0,
 	"children_skills": []
 }
+```
+
+### Evenhanded
+
+_Increases user's damage output by 4 on even-numbered turns._
+```
+{
+        "name": "Evenhanded",
+	"triggertime": "before",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": false,
+	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "n % 2 == 0",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "4",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
+### Beastbane:
+
+_Deals effective damage to Beast units._
+
+```
+No skill text for this skill. :( Apply its effects manually on your character sheet.
 ```
