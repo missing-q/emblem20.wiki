@@ -466,7 +466,7 @@ _Recover 10% HP at the beginning of a turn if there are allies within a 2 tile r
 	"u_physmagcond": false,
  	"e_physmagcond": false,
         "killcond": false,
-        "customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > obj.radius || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius);",
+        "customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 2 || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length !== 0",
         "turncond": "none",
         "rng": "none",
         "rngmod": 0,
