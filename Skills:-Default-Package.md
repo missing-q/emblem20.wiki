@@ -1,10 +1,10 @@
 
-Mostly Awakening/Fates skills in here, plus a handful of custom ones (as is per this package), though all of the skills relating to Pair-up have been deleted.
+Mostly Awakening/Fates skills in here, plus a handful of custom ones (as is per this package), though all of the skills relating to Pair-up have been deleted (because that feature's not coming anytime soon). Just Ctrl-F to find the skill that you're looking for.
 
 **As always, remember to copy _all_ of the text for the skill, or it won't work!**
 
 ## Class Skills
-**Null**
+### Null
 
 _This skill executes always and does nothing. This is just for my own reference when making new skills! :o_
 ```
@@ -49,13 +49,14 @@ _This skill executes always and does nothing. This is just for my own reference 
 }
 ```
 
-**Skill +2:**
+### Skill +2:
 
 _+2 to user's personal Skill stat._
 ```
 No skill text for this skill. :( Apply its effects manually on your character sheet.
 ```
-**Prescience**
+
+### Prescience
 
 _When user triggers the battle, +15 hit and avoid._
 ```
@@ -99,7 +100,8 @@ _When user triggers the battle, +15 hit and avoid._
 	"children_skills": []
 }
 ```
-**Prescient Victory**
+
+### Prescient Victory
 
 _When user triggers the battle, damage +4._
 ```
@@ -143,19 +145,22 @@ _When user triggers the battle, damage +4._
 	"children_skills": []
 }
 ```
-**Potent Potion:**
+
+### Potent Potion:
 
 _Increases the effects of restoration and stat boosting items by 1.5._
 ```
 No skill text for this skill. :(
 ```
-**Quick Salve:**
+
+### Quick Salve:
 
 _After consuming HP-restorative or stat boosting items, user can perform another action._
 ```
 No skill text for this skill. :(
 ```
-**Discipline:**
+
+### Discipline:
 
 _Doubles the amount of Weapon EXP gained by the user._
 ```
@@ -199,7 +204,8 @@ _Doubles the amount of Weapon EXP gained by the user._
 	"children_skills": []
 }
 ```
-**Shelter:**
+
+### Shelter:
 
 _Shield an ally from all attacks this turn and take damage in their stead. The shielded ally cannot move or attack._
 ```
@@ -207,7 +213,8 @@ No skill text for this skill. :(
 Apply its effects manually by moving the Sheltering unit's token on top and to the front of the shielded unit. 
 (Shielded unit is still affected by AOE damage, so this isn't a foolproof option for now. Sorry!)
 ```
-**Outdoor Fighter:**
+
+### Outdoor Fighter:
 
 _Increases Avoid and Hit by 10 when battling on outdoor maps._
 ```
@@ -215,7 +222,8 @@ No skill text for this skill. :(
 Apply its effects manually by using the stat modifier macro command:
 Avoid + 10, Hit + 10
 ```
-**Elbow Room:**
+
+### Elbow Room:
 
 _When user fights in terrain with no terrain effects, damage +3 during battles._
 ```
@@ -223,7 +231,8 @@ No skill text for this skill. :(
 Apply its effects manually by using the stat modifier macro command:
 Damage + 3
 ```
-**Miracle:**
+
+### Miracle:
 
 _Allows the unit to survive with 1 HP when attacked with a fatal strike. The chance is (Luck%) if HP>1._
 ```
@@ -267,14 +276,16 @@ _Allows the unit to survive with 1 HP when attacked with a fatal strike. The cha
 	"children_skills": []
 }
 ```
-**Healtouch:**
+
+### Healtouch:
 
 _When the user is healing an ally, an extra 5 HP will be restored for that unit._
 ```
 This skill uses features or parameters that have not yet been added to the skill system. Sorry! :(
 Missing feature/parameter: "staff" triggertime, Skills system in Staff command
 ```
-**Rally Luck:**
+
+### Rally Luck:
 
 _Increase the Luck of all allies within a 3 tile radius by 8 points for one turn._
 ```
@@ -318,25 +329,28 @@ _Increase the Luck of all allies within a 3 tile radius by 8 points for one turn
 	"children_skills": []
 }
 ```
-**Hex:**
 
-_Avoid -15 to all adjacent enemies._
+### Hex:
+
+_Avoid -15 to all adjacent enemies.*_
 ```
 No skill text for this skill. :( 
 Apply its effects manually by using the stat modifier macro command:
 Avoid -15 to all adjacent enemy units. (I suggest using an aura for this one)
 ```
-**Anathema:**
 
-_Avoid and Dodge -10 to all enemies within a 3 tile radius._
+### Anathema:
+
+_Avoid and Dodge -10 to all enemies within a 3 tile radius.*_
 ```
 No skill text for this skill. :( 
 Apply its effects manually by using the stat modifier macro command:
 Avoid -10, Dodge -10 to all enemies within a 3 tile radius. (I suggest using an aura for this one)
 ```
-**Malefic Aura:**
 
-_Enemies within a 2 tile radius receive 2 extra damage from magical attacks._
+### Malefic Aura:
+
+_Enemies within a 2 tile radius receive 2 extra damage from magical attacks.*_
 ```
 {
         "name": "Malefic Aura",
@@ -366,6 +380,157 @@ _Enemies within a 2 tile radius receive 2 extra damage from magical attacks._
         "u_physmag": false,
         "u_physmag": false,
    	"u_damagemod": "2",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
+### HP +5:
+
+_+5 to user's personal HP stat._
+```
+No skill text for this skill. :( Apply its effects manually on your character sheet.
+```
+
+### Despoil:
+
+_When the user defeats an enemy on their turn, they have a chance of obtaining a Gold Bar. (Luck%)_
+```
+{
+        "name": "Despoil",
+	"triggertime": "after",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "attacker",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": true,
+        "customcond": "none",
+        "turncond": "none",
+        "rng": "Luck",
+        "rngmod": 1,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "Despoil activated! Red gem obtained!",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+_(Note: The Red Gem will still have to be manually added to the character sheet)_
+
+### Zeal:
+
+_Increases the user's Crit by 5._
+```
+No skill text for this skill. :( Apply its effects manually with the stat modifier macro command.
+```
+
+### Camaraderie
+
+_Recover 10% HP at the beginning of a turn if there are allies within a 2 tile radius._
+```
+{
+        "name": "Camaraderie",
+	"triggertime": "turn",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "attacker",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "filterObjs(function(token) {
+if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == "") || ManhDist(Usertoken,token) > 2 || token.get("represents") == Usertoken.get("represents")) return false;}) != []",
+        "turncond": "none",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": "HP_StatU * .2 ",
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
+### Better Odds
+
+_Recover 40% HP at the beginning of odd-numbered turns._
+```
+{
+        "name": "Better Odds",
+	"triggertime": "turn",
+ 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "(n%2 == 1)",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": "HP_StatU * .4 ",
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
         "e_damagemod": "0",
 	"u_stat_target": "none",
 	"e_stat_target": "none",
