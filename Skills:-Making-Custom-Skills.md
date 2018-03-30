@@ -50,7 +50,7 @@ But it's a little more specific than that. Let's break it down. Something import
 ### triggertime
 _Values -_ `"before", "during", "after", "command", "any", "staff", "turn"`
 
-Triggertime determines when in one round of battle your skill activates. If it's `before`, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's `during`, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's `after`, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's `command`, it's a skill like  [Rally Luck](http://fireemblem.wikia.com/wiki/Rally_Luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. `Any` means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](http://fireemblem.wikia.com/wiki/Aether) skill.
+Triggertime determines when in one round of battle your skill activates. If it's `before`, it's likely a skill like [Darting Blow](http://fireemblem.wikia.com/wiki/Darting_Blow) or [Countermagic](http://fireemblem.wikia.com/wiki/Countermagic), and works hand-in-hand with some condition that needs to be checked before battle begins. If it's `during`, it's likely a battle skill like [Sol](http://fireemblem.wikia.com/wiki/Sol_(Skill)), [Luna](http://fireemblem.wikia.com/wiki/Luna_(Skill)), or [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill))- something that changes the tide of battle during one round of combat. If it's `after`, it's likely a skill like [Grisly Wound](http://fireemblem.wikia.com/wiki/Grisly_Wound) or [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance), something with effects that only apply after combat has concluded between the two units. If it's `command`, it's a skill like  [Rally Luck](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#rally-luck), and as the title implies, can be activated on command as the unit's action for that turn with the Skill macro script. `Any` means that it's probably a child skill of some sort, like Sol and Luna within the [Aether](http://fireemblem.wikia.com/wiki/Aether) skill. `Turn` means that it's a skill that activates at the beginning of the turn, like Camaraderie or Better Odds. If it's `staff`, it's a skill that only triggers when the user uses a staff, like Live to Serve.
 
 ### u_wepreq, e_wepreq
 _Values -_ `"Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods" (List may vary based on package)`
@@ -71,6 +71,14 @@ U_physmagcond and e_physmagcond check for if either unit's attack is physical or
 _Values -_ `true, false`
 
 Killcond checks to see if the enemy is defeated when battle has concluded. Think -taker skills like [Speedtaker](http://fireemblem.wikia.com/wiki/Speedtaker) or [Strengthtaker](http://fireemblem.wikia.com/wiki/Strengthtaker). Because it checks to see if the enemy is defeated when the battle has concluded, the triggertime for skills where this condition is true will _always_ be `"after"`.
+
+### customcond, turncond
+_Values -_ `"expression"` & `"expression"`
+_Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE, Dmg_U, Dmg_E` & `n`
+
+Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! A good example of a skill that makes good use of customcond is [Miracle](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#miracle), which has a customcond that evaluates as true if the unit is about to take a fatal blow and has above 1 HP. Have fun!
+
+Turncond still takes an expression as an argument, but its only variable is `n`, which is the current number of turns in the turn counter. Skills like [Lucky Seven](http://fireemblem.wikia.com/wiki/Lucky_Seven) or [Better Odds](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#better-odds) make use of the turncond parameter.
 
 ### rng & rngmod
 _Values -_ ` "Skill", "Luck", "none"` & `any real number`
@@ -98,47 +106,52 @@ Radius and radius_effect are fairly self-explanatory- any skills that apply effe
 * Just to clarify, radius uses the same [Manhattan Distance](https://en.wikipedia.org/wiki/Taxicab_geometry) system as the rest of FE. Any skills calling for "all adjacent units" should have a radius of 1.
 
 ### u_hitmod, e_hitmod, u_critmod, e_critmod, u_avomod, e_avomod, u_ddgmod, e_ddgmod
-_Values_- `any real number`
+_Values -_ `any real number`
 
 These modify hit, crit, avoid, and dodge (sometimes called critical avoid) for both the skill user and the opposing unit. Not much to talk about here.
 
 ### u_physmag, e_physmag
-_Values_- `false`
+_Values -_ `false`
 
 These are legacy parameters that don't actually do anything, I believe, but just to be safe, keep their value at false.
 
 ### u_damagemod, e_damagemod, u_healfactor, e_healfactor
-_Values_- `"expression"`
+_Values -_ `"expression"`
 
-_Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
+_Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE, Dmg_U, Dmg_E`
 
 Damagemod and healfactor modify how much damage the attack does and if/how much HP gets restored for both parties, respectively. There's a lot you can do with the variables you're given; have fun! Some quick notes on those as well:
 * PhysmagU and PhysmagE return the raw numeric value of the respective unit's Strength or Magical stat, based on their attack type.
 * PhysmaginvU and PhysmaginvE return the raw numeric value of the inverse stat of their respective unit's attack type- Strength if it's a magical attack, Magic if it's a physical attack.
 
 ### u_stat_target, e_stat_target & u_stat_targetmod, e_stat_targetmod
-_Values_- `"stat variable"` & `"expression" or any real number`
+_Values -_ `"stat variable"` & `"expression" or any real number`
 
-_Stat Variables_- `StrU, StrE, MagU, MagE, SklU, SklE, SpdU, SpdE, LckU, LckE, DefU, DefE, ResU, ResE`
+_Stat Variables -_ `StrU, StrE, MagU, MagE, SklU, SklE, SpdU, SpdE, LckU, LckE, DefU, DefE, ResU, ResE`
 
-_Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
+_Expression Variables_- `HP_CurrU, HP_CurrE, HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
 
 U_stat_target, e_stat_target, u_stat_targetmod, and e_stat_targetmod are for single-target stat modifiers (think skills like [Seal Resistance](http://fireemblem.wikia.com/wiki/Seal_Resistance)). U_stat_targetmod and e_stat_targetmod can be either any real number or any expression (with plenty of expression variables to use this time as well). Have fun!
 
+### expmod_u, wexpmod_u
+_Values -_ `Any positive integer`
+
+Expmod_u and wexpmod_u modify the amount of experience or weapon experience the user gets from battle. By default, these should be 1, as it multiplies the already calculated exp values by the given parameter. 
+
 ### attack_multiplier
-_Values_-`any positive integer`
+_Values -_ `0 or any positive integer`
 
 Attack_multiplier is for skills like [Astra](http://fireemblem.wikia.com/wiki/Astra_(Skill)) that allow the user to attack more times than is normally possible within one round of combat. 
 
 ### children_skills
-_Values_-`[any number of skill objects]`
+_Values -_ `[any number of skill objects]`
 
 Children_skills is for skills like [Aether](http://fireemblem.wikia.com/wiki/Aether) that call other skills (Sol and Luna, in this case). Note that typically, regardless of what the skill's triggertime value is, as a child skill, it should always be `any`. 
 
 ## Other notes
 
-* Making command, staff, and turn-trigger skills specifically is different than making a normal skill. For command and staff skills, things such as `u_damagemod` or `killcond` will just be ignored by the system, since it triggers _outside of a combative context_. For turn-trigger skills, all parameters pertaining the the _enemy_ unit will be ignored (anything like paramE or e_param), because turn-trigger skills only apply to the skill owner.
-* For parsing expressions inside strings, Emblem20 uses the [eval()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) function. Typically, using eval() is considered a very big no-no, as it allows for potential arbitrary code execution from outside parties using malicious attacks. However, given the fact that Roll20's API executes within a sandbox instead of a browser context, and that the ability to parse strings is necessary for Emblem20 to be able to evaluate expressions that use variables outside of the given JSON object (which is used in many skills), I feel that its need is warranted in this case. Still, be careful of what you're doing in string-expressions! Emblem20 is not responsible for any malicious code that may be run using this feature.
+* Making command, staff, and turn-trigger skills specifically is different than making a normal skill. For command and staff skills, things such as `u_damagemod` or `killcond` will just be ignored by the system, since it triggers _outside of a combative context_. Additionally, for staff skills, healmod_e directly modifies the amount that the staff heals, and staff skills _only_ trigger when using a healing staff. For turn-trigger skills, all parameters pertaining to the _enemy_ unit will be ignored (anything like paramE or e_param), because turn-trigger skills only apply to the skill owner.
+* For parsing expressions inside strings, Emblem20 uses the [eval()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) function. Typically, using eval() is considered a very big no-no, as it allows for potential arbitrary code execution from outside parties using malicious attacks. However, given the fact that Roll20's API executes within a sandbox instead of a browser context, I feel relatively safe using eval(). I also _have_ to use eval in order to afford the skills system the freedom to store custom expressions inside a JSON object, which allows me to make skills I wouldn't otherwise be able to do. Still, be careful of what you're doing in string-expressions! Emblem20 is not responsible for any malicious code that may be run using this feature.
 
 ***
 
