@@ -603,3 +603,80 @@ _Deals effective damage to Beast units._
 No skill text for this skill. :( The system will apply the effects automatically, so just 
 make an empty skill on your character sheet.
 ```
+
+### Defense +2:
+
+_+2 to user's personal Defense stat._
+```
+No skill text for this skill. :( Apply its effects manually on your character sheet.
+```
+
+### Indoor Fighter:
+
+_Increases Avoid and Hit by 10 when battling on indoor maps._
+```
+No skill text for this skill. :( 
+Apply its effects manually by using the stat modifier macro command:
+Avoid + 10, Hit + 10
+```
+
+### Adept
+
+_Upon triggering, gives unit the Brave effect (Skill %)_
+```
+{
+        "name": "Adept",
+	"triggertime": "during",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "rng": "Skill",
+        "rngmod": 1,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 1,
+	"children_skills": []
+}
+```
+
+### Charm:
+
+_All units within a 3 tile radius receive a +5 bonus to Damage and Avoid from the user.*_
+```
+No skill text for this skill. :( 
+Apply its effects manually by using the stat modifier macro command:
+Damage + 5, Avoid + 5 to all units within a 3 tile radius. (I suggest using an aura for this one)
+```
+
+### Magic +2:
+
+_+2 to user's personal Magic stat._
+```
+No skill text for this skill. :( Apply its effects manually on your character sheet.
+```
