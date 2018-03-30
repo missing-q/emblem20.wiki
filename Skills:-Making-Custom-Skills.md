@@ -75,7 +75,7 @@ Killcond checks to see if the enemy is defeated when battle has concluded. Think
 ### customcond, turncond
 _Values -_ `"expression" or "none"` & `"expression" or "none"`
 
-_Expression Variables_- `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE, Dmg_U, Dmg_E` & `n`
+_Expression Variables_ - `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE, Dmg_U, Dmg_E` & `n`
 
 Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! A good example of a skill that makes good use of customcond is [Miracle](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#miracle), which has a customcond that evaluates as true if the unit is about to take a fatal blow and has above 1 HP. Have fun!
 
