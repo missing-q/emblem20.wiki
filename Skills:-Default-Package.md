@@ -324,7 +324,7 @@ _When the user is healing an ally, an extra 5 HP will be restored for that unit.
 
 ### Rally Luck:
 
-_Increase the Luck of all allies within a 3 tile radius by 8 points for one turn._
+_Increase the Luck of all allies within a 3 tile radius by 8 points for one turn.**_
 ```
 {
         "name": "Rally-Luck",
@@ -378,7 +378,7 @@ Avoid -15 to all adjacent enemy units. (I suggest using an aura for this one)
 
 ### Anathema:
 
-_Avoid and Dodge -10 to all enemies within a 3 tile radius.*_
+_Avoid and Dodge -10 to all enemies within a 3 tile radius.* **_
 ```
 No skill text for this skill. :( 
 Apply its effects manually by using the stat modifier macro command:
@@ -387,7 +387,7 @@ Avoid -10, Dodge -10 to all enemies within a 3 tile radius. (I suggest using an 
 
 ### Malefic Aura:
 
-_Enemies within a 2 tile radius receive 2 extra damage from magical attacks.*_
+_Enemies within a 2 tile radius receive 2 extra damage from magical attacks.* **_
 ```
 {
         "name": "Malefic Aura",
@@ -499,7 +499,7 @@ No skill text for this skill. :( Apply its effects manually on your character sh
 
 ### Camaraderie
 
-_Recover 10% HP at the beginning of a turn if there are allies within a 2 tile radius._
+_Recover 10% HP at the beginning of a turn if there are allies within a 2 tile radius.**_
 ```
 {
         "name": "Camaraderie",
@@ -717,3 +717,53 @@ _+2 to user's personal Magic stat._
 ```
 No skill text for this skill. :( Apply its effects manually on your character sheet.
 ```
+
+### Focus:
+
+_Focus: Critical +10 when no allies are within a 3 tile radius**_
+```
+{
+        "name": "Focus",
+	"triggertime": "before",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 3 || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length == 0",
+        "turncond": "none",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 10,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
+***
+*These skills can be classified as 'aura'-trigger skills. I'm not satisfied with their current implementation, but I have yet to figure out a way to implement this without significantly slowing the game down by checking for them every single time a token moves.
+
+**These skills don't work exactly as stated in their descriptions due to a lack of allegiance checking. This is a feature I plan to add in upcoming updates, upon which I'll change their skilltext to match.
