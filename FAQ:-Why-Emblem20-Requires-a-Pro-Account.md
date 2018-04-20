@@ -1,1 +1,5 @@
-bepis
+This is a question I get asked a lot, so I thought I'd address it- why does fully installing Emblem20/installing experimental versions require a Roll20 Pro account?
+
+Well, the reason is because of Roll20's membership tiers. According to Roll20's [Subscription FAQ](https://wiki.roll20.net/Subscription_FAQ), users only gain access to the Roll20 API and the Roll20 API Library with a Pro (or $99 a year) subscription. The Roll20 API is what Emblem20 uses to automate combat and do all of the fancy things it does, so unfortunately, I don't have much of a choice in terms of limiting Emblem20's full access to Pro members only. That being said, Free or Premium members can always use only the character sheet provided by Emblem20, but they lose the convenience provided by the API. 
+
+I wish there was something I could do about it, but as of right now, the API remains a Pro-only feature.
