@@ -2,5 +2,5 @@ This is the Emblem20 Wiki! Right now, it doesn't do much, but in the future, I i
 * Basic Package (what is currently up right now)
 * GBA Package (Not sure if should add split promotions or not)
 * Fates Package (Add allegiance markers on the character sheet for Hoshido/Nohr/Valla??)
-* Tellius Package
+* Tellius Package (In progress!)
 * Homebrew Package (Add all of the weird homebrew mechanics I can think of! Willing to take suggestions for this one)
