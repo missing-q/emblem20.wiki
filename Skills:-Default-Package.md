@@ -810,7 +810,7 @@ _When user triggers the battle, chance of gaining double experience when user de
 
 ### Good Fortune
 
-_Chance of recovering 20% of their HP at the beginning of the user's turn (Luck%)_
+_At the beginning of the user's turn, chance of recovering 20% of their total HP (Luck%)_
 ```
 {
         "name": "Good Fortune",
