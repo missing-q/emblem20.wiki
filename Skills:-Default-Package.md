@@ -808,12 +808,12 @@ _When user triggers the battle, chance of gaining double experience when user de
 }
 ```
 
-### Null
+### Good Fortune
 
-_This skill executes always and does nothing. This is just for my own reference when making new skills! :o_
+_Chance of recovering 20% of their HP at the beginning of the user's turn (Luck%)_
 ```
 {
-        "name": "null",
+        "name": "Good Fortune",
 	"triggertime": "any",
 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
 	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
