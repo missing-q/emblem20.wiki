@@ -853,6 +853,158 @@ _At the beginning of the user's turn, chance of recovering 20% of their total HP
 }
 ```
 
+### Patience
+
+_When the enemy triggers the battle, +10 hit and avoid._
+```
+{
+        "name": "Patience",
+	"triggertime": "before",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "defender",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 10,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 10,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
+### Patient Assurance
+
+_When the enemy triggers the battle, damage + 3. _
+```
+{
+        "name": "Patient Assurance",
+	"triggertime": "before",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "defender",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "3",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
+### Avoid +10:
+
+_Increases Avoid by 10._
+```
+No skill text for this skill. :( 
+Apply its effects manually by using the stat modifier macro command:
+Avoid + 10
+```
+
+### Duelist's Blow
+
+_When the user triggers the battle, avoid + 30._
+```
+{
+        "name": "Duelist's Blow",
+	"triggertime": "before",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "attacker",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 0,
+	"radius_effect": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 30,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
+### Vantage:
+
+_When the user's HP is reduced to below half, they will always be able to attack first during the enemy's turn._
+```
+This skill uses features or parameters that have not yet been added to the API script/skills system. Sorry! :(
+Missing feature/parameter: Dynamic turns in battle, atkfirst parameter
+```
+
 ***
 *These skills can be classified as 'aura'-trigger skills. I'm not satisfied with their current implementation, but I have yet to figure out a way to implement this without significantly slowing the game down by checking for them every single time a token moves.
 
