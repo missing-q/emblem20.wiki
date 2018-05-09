@@ -128,7 +128,7 @@ Damagemod and healfactor modify how much damage the attack does and if/how much 
 ### u_stat_target, e_stat_target & u_stat_targetmod, e_stat_targetmod
 _Values -_ `"stat variable"` & `"expression" or any real number`
 
-_Stat Variables -_ `StrU, StrE, MagU, MagE, SklU, SklE, SpdU, SpdE, LckU, LckE, DefU, DefE, ResU, ResE`
+_Stat Variables -_ `CurrHPU, CurrHPE, StrU, StrE, MagU, MagE, SklU, SklE, SpdU, SpdE, LckU, LckE, DefU, DefE, ResU, ResE`
 
 _Expression Variables_- `HP_CurrU, HP_CurrE, HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE`
 
