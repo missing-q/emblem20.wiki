@@ -97,7 +97,9 @@ Pretty long, right? Something important to keep in mind is that it doesn't matte
 
 `getAttrByName(token.get('represents'), 'all') !=  getAttrByName(Usertoken.get('represents'), 'all')` is the condition that actually checks to see if the token and the skill user are of the same allegiance- in other words, if they're allies. It uses the Roll20 function [getAttrByName](https://wiki.roll20.net/API:Function_documentation#getAttrByName) to get the raw string value of the "all" or allegiance attribute. If they're not the same, then it returns false.
 
+`token.get('represents') == Usertoken.get('represents')` just checks to make sure that the skill user isn't being counted as fulfilling the above parameters, which they probably would without this check.
 
+Finally, `tokenInRadius.length !== 0` gets the length of the returned array, and makes sure that at least one unit fulfills the above criteria- in other words, if there's a valid unit of the same allegiance within a radius of two tiles. And there you have it!
 
 Like customcond, turncond still takes an expression as an argument, but its only variable is `n`, which is the current number of turns in the turn counter. Skills like [Lucky Seven](http://fireemblem.wikia.com/wiki/Lucky_Seven) or [Better Odds](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#better-odds) make use of the turncond parameter.
 
