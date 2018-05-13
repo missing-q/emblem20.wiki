@@ -77,9 +77,16 @@ _Values -_ `"expression" or "none"` & `"expression" or "none"`
 
 _Expression Variables_ - `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE, Dmg_U, Dmg_E` & `n`
 
-Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! A good example of a skill that makes good use of customcond is [Miracle](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#miracle), which has a customcond that evaluates as true if the unit is about to take a fatal blow and has above 1 HP. Have fun!
+_Expression Functions_ - `ManhDist(token1, token2)`
 
-Turncond still takes an expression as an argument, but its only variable is `n`, which is the current number of turns in the turn counter. Skills like [Lucky Seven](http://fireemblem.wikia.com/wiki/Lucky_Seven) or [Better Odds](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#better-odds) make use of the turncond parameter.
+Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! Let's break down a more complex customcond- in this case, [Camaraderie's](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#camaraderie) to show just what you can do.
+
+When you first look at the customcond, it can be a bit of a doozy. 
+`"customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 2 || getAttrByName(token.get('represents'), 'all') !=  getAttrByName(Usertoken.get('represents'), 'all') || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length !== 0",`
+Pretty long, right? Something important to keep in mind is that it doesn't matter how many extraneous lines of code you have as long as the overall thing evaluates as true. Let's take it step by step.
+`let tokenInRadius = filterObjs(function(token) {...})`
+
+Like customcond, turncond still takes an expression as an argument, but its only variable is `n`, which is the current number of turns in the turn counter. Skills like [Lucky Seven](http://fireemblem.wikia.com/wiki/Lucky_Seven) or [Better Odds](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#better-odds) make use of the turncond parameter.
 
 ### rng & rngmod
 _Values -_ ` "Skill", "Luck", "none"` & `any real number`
