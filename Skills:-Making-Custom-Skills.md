@@ -79,7 +79,7 @@ _Expression Variables_ - `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, M
 
 _Expression Functions_ - `ManhDist(token1, token2)`
 
-Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! I did a breakdown of an example of a complex use of customcond, which you can see right here.
+Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! I broke down an example of a complex use of customcond to show just what you can do, which can be found right [here](https://gist.github.com/missing-q/62714ba53efc2a48337525056d7b0eff).
 
 Like customcond, turncond still takes an expression as an argument, but its only variable is `n`, which is the current number of turns in the turn counter. Skills like [Lucky Seven](http://fireemblem.wikia.com/wiki/Lucky_Seven) or [Better Odds](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#better-odds) make use of the turncond parameter.
 
