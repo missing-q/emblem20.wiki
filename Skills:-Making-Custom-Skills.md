@@ -79,27 +79,7 @@ _Expression Variables_ - `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, M
 
 _Expression Functions_ - `ManhDist(token1, token2)`
 
-Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! Let's break down a more complex customcond- in this case, [Camaraderie's](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#camaraderie) to show just what you can do.
-
-When you first look at the customcond, it can be a bit of a doozy. 
-
-`"customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 2 || getAttrByName(token.get('represents'), 'all') !=  getAttrByName(Usertoken.get('represents'), 'all') || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length !== 0",`
-
-Pretty long, right? Something important to keep in mind is that it doesn't matter how many extraneous lines of code you have as long as the overall thing evaluates as true. Let's take it step by step.
-
-`let tokenInRadius = filterObjs(function(token) {...})` declares what is essentially an array of values, and the Roll20 API function [filterObjs](https://wiki.roll20.net/API:Function_documentation#filterObjs) gets those values by testing all the Roll20 objects that pass the test- that is, satisfy the internal parameters.
-
-`if (...){ return false; else return true} ` just checks the objects against the given internal expression, and only returns true if the object satisfies all of the internal conditions.
-
-`(token.get('type') !== 'graphic' || token.get('subtype') !== 'token' ||...` test to see if the object is a graphic and more specifically, a token, and returns false if neither is the case. `token.get('represents') == '')` checks if the token is linked to a character, and does the same.
-
-`ManhDist(Usertoken,token) > 2` uses the ManhDist function, which takes two functions as an argument- in this case, the skill User's token and the object token we're testing against. ManhDist returns the [Manhattan Distance](https://en.wikipedia.org/wiki/Manhattan_distance) between tokens (the kind of distance Fire Emblem uses!) as an integer. In this case, it checks to see if the distance between the tokens is greater than 2 tiles, & returns false if it does.
-
-`getAttrByName(token.get('represents'), 'all') !=  getAttrByName(Usertoken.get('represents'), 'all')` is the condition that actually checks to see if the token and the skill user are of the same allegiance- in other words, if they're allies. It uses the Roll20 function [getAttrByName](https://wiki.roll20.net/API:Function_documentation#getAttrByName) to get the raw string value of the "all" or allegiance attribute. If they're not the same, then it returns false.
-
-`token.get('represents') == Usertoken.get('represents')` just checks to make sure that the skill user isn't being counted as fulfilling the above parameters, which they probably would without this check.
-
-Finally, `tokenInRadius.length !== 0` gets the length of the returned array, and makes sure that at least one unit fulfills the above criteria- in other words, if there's a valid unit of the same allegiance within a radius of two tiles. And there you have it!
+Customcond is a custom condition that means the skill activates only when the given expression evaluates as true. This means that you can put pretty much any valid expression in here and it'll work! I did a breakdown of an example of a complex use of customcond, which you can see right here.
 
 Like customcond, turncond still takes an expression as an argument, but its only variable is `n`, which is the current number of turns in the turn counter. Skills like [Lucky Seven](http://fireemblem.wikia.com/wiki/Lucky_Seven) or [Better Odds](https://github.com/missing-q/emblem20/wiki/Skills:-Default-Package#better-odds) make use of the turncond parameter.
 
