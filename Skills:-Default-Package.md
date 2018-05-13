@@ -19,6 +19,7 @@ _This skill executes always and does nothing. This is just for my own reference 
         "killcond": false,
         "customcond": "none",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
@@ -71,6 +72,7 @@ _When user triggers the battle, +15 hit and avoid._
         "killcond": false,
         "customcond": "none",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
@@ -116,6 +118,7 @@ _When user triggers the battle, damage +4._
         "killcond": false,
         "customcond": "none",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
@@ -175,6 +178,7 @@ _Doubles the amount of Weapon EXP gained by the user._
         "killcond": false,
         "customcond": "none",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
@@ -247,6 +251,7 @@ _Allows the unit to survive with 1 HP when attacked with a fatal strike. The cha
         "killcond": false,
         "customcond": "((HP_CurrU > 1) && (HP_CurrU - Dmg_E <= 0))",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "Luck",
         "rngmod": 1,
 	"radius": 0,
@@ -292,6 +297,7 @@ _When the user is healing an ally, an extra 5 HP will be restored for that unit.
         "killcond": false,
         "customcond": "none",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
@@ -324,7 +330,7 @@ _When the user is healing an ally, an extra 5 HP will be restored for that unit.
 
 ### Rally Luck:
 
-_Increase the Luck of all allies within a 3 tile radius by 8 points for one turn.**_
+_Increase the Luck of all allies within a 3 tile radius by 8 points for one turn._
 ```
 {
         "name": "Rally-Luck",
@@ -337,6 +343,7 @@ _Increase the Luck of all allies within a 3 tile radius by 8 points for one turn
         "killcond": false,
         "customcond": "none",
         "turncond": "none",
+        "allegiance_cond": "ally",
         "rng": "none",
         "rngmod": 0,
 	"radius": 3,
@@ -400,6 +407,7 @@ _Enemies within a 2 tile radius receive 2 extra damage from magical attacks.* **
         "killcond": false,
         "customcond": "ManhDist(Usertoken, Enemtoken) <= 2",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
@@ -452,6 +460,7 @@ _When the user defeats an enemy on their turn, they have a chance of obtaining a
         "killcond": true,
         "customcond": "none",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "Luck",
         "rngmod": 1,
 	"radius": 0,
@@ -499,7 +508,7 @@ No skill text for this skill. :( Apply its effects manually on your character sh
 
 ### Camaraderie
 
-_Recover 10% HP at the beginning of a turn if there are allies within a 2 tile radius.**_
+_Recover 10% HP at the beginning of a turn if there are allies within a 2 tile radius._
 ```
 {
         "name": "Camaraderie",
@@ -510,8 +519,9 @@ _Recover 10% HP at the beginning of a turn if there are allies within a 2 tile r
 	"u_physmagcond": false,
  	"e_physmagcond": false,
         "killcond": false,
-        "customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 2 || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length !== 0",
+        "customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 2 || getAttrByName(token.get('represents'), 'all') !=  getAttrByName(Usertoken.get('represents'), 'all') || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length !== 0",
         "turncond": "none",
+        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
@@ -731,7 +741,7 @@ _Critical +10 when no allies are within a 3 tile radius.**_
 	"u_physmagcond": false,
  	"e_physmagcond": false,
         "killcond": false,
-        "customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 3 || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length == 0",
+        "customcond": "let tokenInRadius = filterObjs(function(token) {if ((token.get('type') !== 'graphic' || token.get('subtype') !== 'token' || token.get('represents') == '') || ManhDist(Usertoken,token) > 3 || getAttrByName(token.get('represents'), 'all') !=  getAttrByName(Usertoken.get('represents'), 'all') || token.get('represents') == Usertoken.get('represents')) return false;else return true;});log(tokenInRadius.length); tokenInRadius.length == 0",
         "turncond": "none",
         "rng": "none",
         "rngmod": 0,
