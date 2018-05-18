@@ -19,7 +19,6 @@ _This skill executes always and does nothing. This is just for my own reference 
         "killcond": false,
         "customcond": "none",
         "turncond": "none",
-        "allegiance_cond": "none",
         "rng": "none",
         "rngmod": 0,
 	"radius": 0,
