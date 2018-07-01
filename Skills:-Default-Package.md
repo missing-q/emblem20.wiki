@@ -742,7 +742,7 @@ No skill text for this skill. :( Apply its effects manually on your character sh
 
 ### Focus:
 
-_Critical +10 when no allies are within a 3 tile radius.**_
+_Critical +10 when no allies are within a 3 tile radius._
 ```
 {
         "name": "Focus",
