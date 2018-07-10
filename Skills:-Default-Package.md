@@ -245,7 +245,7 @@ _Allows the unit to survive with 1 HP when attacked with a fatal strike. The cha
 ```
 {
         "name": "Miracle",
-	"triggertime": "during",
+	"triggertime": "during-d",
 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
 	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
 	"whotriggered": "either",
@@ -684,7 +684,7 @@ _Upon triggering, gives unit the Brave effect (Skill %)_
 ```
 {
         "name": "Adept",
-	"triggertime": "during",
+	"triggertime": "during-a",
 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
 	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
 	"whotriggered": "either",
