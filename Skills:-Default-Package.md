@@ -1498,6 +1498,53 @@ _Halves damage if the enemy is wielding a firearm, a bow, or any type of magic. 
 	"children_skills": []
 }
 ```
+
+### Pavise 
+
+_Halves damage if enemy is wielding a sword, axe, lance, dagger, or stone/other weapon. (Skill%)_
+
+```
+{
+        "name": "Pavise",
+	"triggertime": "during-d",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Dagger/Shurik.","Stones/Other","Staves/Rods"],
+	"whotriggered": "either",
+	"u_physmagcond": false,
+ 	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "rng": "Skill",
+        "rngmod": 100,
+	"radius": 0,
+	"radius_effect": "none",
+	"radius_target": "none",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "e_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "-0.5 * Dmg_E",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 1,
+	"wexpmod_u": 1,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
 ***
 *These skills can be classified as 'aura'-trigger skills. I'm not satisfied with their current implementation, but I have yet to figure out a way to implement this without significantly slowing the game down by checking for them every single time a token moves.
 
