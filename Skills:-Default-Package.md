@@ -1454,14 +1454,14 @@ _After combat, reduces enemy's Defense stat by 6._
 
 ### Aegis
 
-_Halves damage if the enemy is wielding a firearm, a tome, or stone/other weapon. (Skill%)_
+_Halves damage if the enemy is wielding a firearm, a bow, or any type of magic. (Skill%)_
 
 ```
 {
         "name": "Aegis",
 	"triggertime": "during-d",
 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
-	"e_wepreq": ["Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Bow/Yumi", "Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Staves/Rods"],
 	"whotriggered": "either",
 	"u_physmagcond": false,
  	"e_physmagcond": false,
