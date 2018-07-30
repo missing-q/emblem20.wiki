@@ -1357,6 +1357,53 @@ _Damage is treated as if the enemy's defense/resistance was halved._
 	"children_skills": []
 }
 ```
+
+### Astra
+
+_Allows user to perform five consecutive attacks with halved damage._
+
+```
+{
+        "name": "Astra",
+        "triggertime": "during-a",
+        "u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+        "e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+        "whotriggered": "attacker",
+        "u_physmagcond": false,
+        "e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "allegiance_cond": "none",
+        "rng": "Skill",
+        "rngmod": "100",
+        "radius_effect": "none",
+        "radius_target": "none",
+        "u_healfactor": 0,
+        "e_healfactor": 0,
+        "u_hitmod": 0,
+        "e_hitmod": 0,
+        "u_critmod": 0,
+        "e_critmod": 0,
+        "u_avomod": 0,
+        "e_avomod": 0,
+        "u_ddgmod": 0,
+        "e_ddgmod": 0,
+        "u_physmag": false,
+        "u_physmag": false,
+        "u_damagemod": "-.5 * Dmg_U",
+        "e_damagemod": "0",
+        "u_stat_target": "none",
+        "e_stat_target": "none",
+        "u_stat_targetmod": "0",
+        "e_stat_targetmod": 0,
+        "expmod_u": 1,
+        "wexpmod_u": 1,
+        "custom_string": "",
+        "attack_multiplier": 5,
+        "children_skills": []
+}
+```
 ***
 *These skills can be classified as 'aura'-trigger skills. I'm not satisfied with their current implementation, but I have yet to figure out a way to implement this without significantly slowing the game down by checking for them every single time a token moves.
 
