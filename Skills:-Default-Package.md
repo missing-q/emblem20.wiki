@@ -1171,6 +1171,54 @@ _Refreshes a selected adjacent unit, letting them act again._
 }
 ```
 
+### Rally Spectrum
+
+_All stats +2 to all allies within a 4 tile radius for one Turn when the Rally command is used._
+
+```
+{
+        "name": "Rally-Spectrum",
+	"triggertime": "command",
+	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+	"whotriggered": "attacker",
+	"u_physmagcond": false,
+	"e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "allegiance_cond": "ally",
+        "rng": "none",
+        "rngmod": 0,
+	"radius": 4,
+	"radius_effect": "[2,2,2,2,2,2,2,2]",
+	"radius_target": "[HPC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC]",
+        "u_healfactor": 0,
+	"e_healfactor": 0,
+	"u_hitmod": 0,
+	"e_hitmod": 0,
+	"u_critmod": 0,
+	"e_critmod": 0,
+	"u_avomod": 0,
+	"e_avomod": 0,
+	"u_ddgmod": 0,
+	"e_ddgmod": 0,
+        "u_physmag": false,
+        "e_physmag": false,
+   	"u_damagemod": "0",
+        "e_damagemod": "0",
+	"u_stat_target": "none",
+	"e_stat_target": "none",
+ 	"u_stat_targetmod": "0",
+  	"e_stat_targetmod": 0,
+  	"expmod_u": 0,
+	"wexpmod_u": 0,
+	"custom_string": "",
+        "attack_multiplier": 0,
+	"children_skills": []
+}
+```
+
 ***
 *These skills can be classified as 'aura'-trigger skills. I'm not satisfied with their current implementation, but I have yet to figure out a way to implement this without significantly slowing the game down by checking for them every single time a token moves.
 
