@@ -1404,6 +1404,53 @@ _Allows user to perform five consecutive attacks with halved damage._
         "children_skills": []
 }
 ```
+
+### Seal Defense
+
+_After combat, reduces enemy's Defense stat by 6._
+
+```
+{
+        "name": "Seal Defense",
+    "triggertime": "after",
+    "u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+    "e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
+    "whotriggered": "either",
+    "u_physmagcond": false,
+     "e_physmagcond": false,
+        "killcond": false,
+        "customcond": "none",
+        "turncond": "none",
+        "rng": "none",
+        "rngmod": 0,
+    "radius": 0,
+    "radius_effect": "none",
+    "radius_target": "none",
+        "u_healfactor": 0,
+    "e_healfactor": 0,
+    "u_hitmod": 0,
+    "e_hitmod": 0,
+    "u_critmod": 0,
+    "e_critmod": 0,
+    "u_avomod": 0,
+    "e_avomod": 0,
+    "u_ddgmod": 0,
+    "e_ddgmod": 0,
+        "u_physmag": false,
+        "e_physmag": false,
+       "u_damagemod": "0",
+        "e_damagemod": "0",
+    "u_stat_target": "none",
+    "e_stat_target": "DefE",
+     "u_stat_targetmod": "0",
+      "e_stat_targetmod": -6,
+      "expmod_u": 1,
+    "wexpmod_u": 1,
+    "custom_string": "",
+        "attack_multiplier": 0,
+    "children_skills": []
+}
+```
 ***
 *These skills can be classified as 'aura'-trigger skills. I'm not satisfied with their current implementation, but I have yet to figure out a way to implement this without significantly slowing the game down by checking for them every single time a token moves.
 
