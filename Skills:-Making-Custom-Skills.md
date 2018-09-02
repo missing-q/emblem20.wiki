@@ -18,6 +18,7 @@ Skills are laid out in this format:
         "radius": int,
 	"radius_effect": "string with [array] inside"-or-"string",
 	"radius_target": "string with [array] inside"-or-"string",
+	"radius_counter": "string with [array] inside"-or-"string",
         "u_healfactor": "string with expression inside"-or-float/int,
 	"e_healfactor": "string with expression inside"-or-float/int,
 	"u_hitmod": float-or-int,
