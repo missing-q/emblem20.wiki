@@ -33,10 +33,12 @@ Skills are laid out in this format:
 	"e_physmag": boolean,
    	"u_damagemod": "string with expression inside"-or-float/int,
         "e_damagemod": "string with expression inside"-or-float/int,
-	"u_stat_target": "string",
-	"e_stat_target": "string",
- 	"u_stat_targetmod": "string with expression inside"-or-float/int,
-  	"e_stat_targetmod": "string with expression inside"-or-float/int,
+	"u_stat_target": "string with [array] inside"-or-"string",
+	"e_stat_target": "string with [array] inside"-or-"string",
+ 	"u_stat_targetmod": "string with [array] inside"-or-"string",
+  	"e_stat_targetmod": "string with [array] inside"-or-"string",
+	"u_stat_targetcounter": "none",
+	"e_stat_targetcounter": "none",
   	"expmod_u": int,
 	"wexpmod_u": int,
 	"custom_string": "string",
@@ -97,18 +99,19 @@ Note that any and all expressions _must_ be contained within strings, due to the
 
 **In essence: Stat and expression variables are completely incompatible datatypes; please do not try to mix them or use one in the other.** This shouldn't be too much of an issue, but it's something I wanted to note. 
 
-### radius, radius_effect, & radius_target
-_Values -_ `0 or any positive integer` & `"none" or "[expression, ...]"` & `"none" or "[stat variable, ...]"`
+### radius, radius_effect, radius_target, radius_counter
+_Values -_ `0 or any positive integer` & `"none" or "[expression, ...]"` & `"none" or "[stat variable, ...]"` & `"none" or "[integer/expression, ...]"`
 
 _Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC`
 
 _Expression Variables -_ `HPcurrStat, StrStat, MagStat, SklStat, SpdStat, LckStat, DefStat, ResStat, HitStat, CritStat, AvoStat, DdgStat`
 
-Radius, radius_effect, and radius_target are fairly self-explanatory- any skills that apply effects to other units within a given radius make use of these parameters. A couple things to note:
+Radius, radius_effect, radius_target, and radius_counter are fairly self-explanatory- any skills that apply effects to other units within a given radius make use of these parameters. A couple things to note:
 * Due to the lack of pre-programmed unit allegiances, radius_effect applies to _all_ units within the given radius, slightly changing the effects of the skill. This may be subject to change in the future, but it's unlikely to, given the amount of work that would go into doing so. 
 * Because of how the system assesses which units are within the radius and how the effects are applied, there may be some significant lag if there are many units in a campaign or within an active radius.
 * Radius_target, the stat variable, tells the system **what stat** should be affected by the radius, while radius_effect, the expression, tells the system **how** that stat should be affected.
 * Radius_target and radius_effect can contain multiple stat effects, and the indices of each stat and its effect should match up exactly. In other words, they need to be the _exact same_ length to avoid any crashes.
+* Likewise, the length of radius_counter needs to be the same as the previous two. The individual values of each index should correspond to how much you want the stat to increment/decrement by per turn, counting to 0. Generally speaking, it'll probably be 1 for each
 * Just to clarify, radius uses the same [Manhattan Distance](https://en.wikipedia.org/wiki/Taxicab_geometry) system as the rest of FE. Any skills calling for "all adjacent units" should have a radius of 1.
 
 ### u_hitmod, e_hitmod, u_critmod, e_critmod, u_avomod, e_avomod, u_ddgmod, e_ddgmod
