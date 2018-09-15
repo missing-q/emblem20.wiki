@@ -101,7 +101,7 @@ Note that any and all expressions _must_ be contained within strings, due to the
 **In essence: Stat and expression variables are completely incompatible datatypes; please do not try to mix them or use one in the other.** This shouldn't be too much of an issue, but it's something I wanted to note. 
 
 ### radius, radius_effect, radius_target, radius_counter
-_Values -_ `0 or any positive integer` & `"none" or "[expression, ...]"` & `"none" or "[stat variable, ...]"` & `"none" or "[integer/expression, ...]"` & `"none" or "ally" or "enemy"`
+_Values -_ `0 or any positive integer` & `"none" or "[expression, ...]"` & `"none" or "[stat variable, ...]"` & `"none" or "[integer/expression, ...]"` & `"none", "ally", "enemy"`
 
 _Stat Variables -_ `HPcurrC, StrC, MagC, SklC, SpdC, LckC, DefC, ResC, HitC, CritC, AvoC, DdgC`
 
