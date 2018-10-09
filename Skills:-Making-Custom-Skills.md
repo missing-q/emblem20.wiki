@@ -80,7 +80,7 @@ Killcond checks to see if the enemy is defeated when battle has concluded. Think
 ### customcond, turncond
 _Values -_ `"expression" or "none"` & `"expression" or "none"`
 
-_Expression Variables_ - `HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE, Dmg_U, Dmg_E` & `n`
+_Expression Variables_ - `HP_CurrU, HP_CurrE, HP_StatU, HP_StatE, Str_StatU, Str_StatE, Mag_StatU, Mag_StatE, Skl_StatU, Skl_StatE, Spd_StatU, Spd_StatE, Lck_StatU, Lck_StatE, Def_StatU, Def_StatE, Res_StatU, Res_StatE , PhysmagU, PhysmagE, PhysmaginvU, PhysmaginvE` & `n`
 
 _Expression Functions_ - `ManhDist(token1, token2)`
 
