@@ -898,7 +898,7 @@ _At the beginning of the user's turn, chance of recovering 20% of their total HP
 ```
 {
         "name": "Good Fortune",
-	"triggertime": "any",
+	"triggertime": "turn",
 	"u_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
 	"e_wepreq": ["Sword/Katana","Lance/Nagin.","Axe/Club","Bow/Yumi","Dagger/Shurik.","Firearm/Taneg.","Anima Magic","Light Magic","Dark Magic","Stones/Other","Staves/Rods"],
 	"whotriggered": "either",
